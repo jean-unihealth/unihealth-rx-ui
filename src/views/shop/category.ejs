@@ -1,0 +1,86 @@
+<!-- ── Page Header ───────────────────────────────────────────────── -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-icon"><%= category.emoji %></div>
+    <h1><%= category.label %></h1>
+    <p><%= category.description %></p>
+  </div>
+</section>
+
+<!-- ── Compliance Notice ─────────────────────────────────────────── -->
+<div class="compliance-banner">
+  <div class="container">
+    <div class="compliance-notice">
+      <span class="compliance-icon">⚕️</span>
+      <p>
+        <strong>OTC Products Only.</strong>
+        UniHealth currently offers over-the-counter (OTC) products online.
+        Prescription medications require pharmacist review and cannot be purchased here.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Category Layout ───────────────────────────────────────────── -->
+<section class="shop-section">
+  <div class="container category-layout">
+
+    <!-- Sidebar: other categories -->
+    <aside class="category-sidebar">
+      <h3>All Categories</h3>
+      <ul class="category-nav">
+        <% allCategories.forEach(function(cat) { %>
+          <li class="<%= cat.id === category.id ? 'active' : '' %>">
+            <a href="/shop/category/<%= cat.id %>">
+              <%= cat.emoji %> <%= cat.label %>
+            </a>
+          </li>
+        <% }); %>
+      </ul>
+      <div class="sidebar-back">
+        <a href="/shop" class="btn-back">← All Categories</a>
+      </div>
+    </aside>
+
+    <!-- Main: product grid -->
+    <div class="category-main">
+      <p class="category-count">
+        <% var inStockCount = products.filter(p => p.inStock).length; %>
+        <strong><%= products.length %></strong> products
+        (<%= inStockCount %> in stock)
+      </p>
+
+      <% if (products.length === 0) { %>
+        <div class="empty-state">
+          <p>No products in this category yet. Check back soon!</p>
+          <a href="/shop" class="btn btn-outline">Browse All Categories</a>
+        </div>
+      <% } else { %>
+        <div class="product-grid">
+          <% products.forEach(function(product) { %>
+            <div class="product-card <%= !product.inStock ? 'product-card--out-of-stock' : '' %>">
+              <div class="product-emoji"><%= product.emoji %></div>
+              <div class="product-info">
+                <h3 class="product-name"><%= product.name %></h3>
+                <p class="product-desc"><%= product.description %></p>
+              </div>
+              <div class="product-footer">
+                <p class="product-price">₵<%= product.price.toFixed(2) %></p>
+                <% if (product.inStock) { %>
+                  <form action="/cart/add" method="POST">
+                    <input type="hidden" name="productId" value="<%= product.id %>" />
+                    <input type="hidden" name="quantity" value="1" />
+                    <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+                  </form>
+                <% } else { %>
+                  <span class="out-of-stock-label">Out of Stock</span>
+                <% } %>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+</section>

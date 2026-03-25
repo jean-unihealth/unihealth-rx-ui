@@ -1,0 +1,41 @@
+{
+  "name": "unihealth",
+  "version": "1.0.0",
+  "description": "UniHealth Pharmacy marketing website",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "nodemon --watch src --ext ts,ejs --exec ts-node src/server.ts",
+    "build": "ts-node --transpile-only scripts/build-static.ts",
+    "build:server": "tsc && copyfiles -u 1 \"src/views/**\" \"src/public/**\" dist",
+    "start": "npm run build:server && node dist/server.js",
+    "deploy": "bash scripts/deploy.sh",
+    "infra:apply": "cd infra && terraform apply",
+    "infra:plan": "cd infra && terraform plan",
+    "infra:destroy": "cd infra && terraform destroy",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.0"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^4.17.21",
+    "@types/express-session": "^1.18.0",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.10",
+    "@types/supertest": "^6.0.2",
+    "copyfiles": "^2.4.1",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  }
+}

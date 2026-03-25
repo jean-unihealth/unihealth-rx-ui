@@ -1,0 +1,73 @@
+<!-- ── Page Header ───────────────────────────────────────────────── -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-icon">🛒</div>
+    <h1>OTC <span>Shop</span></h1>
+    <p>Browse and order over-the-counter health products for delivery to your door.</p>
+  </div>
+</section>
+
+<!-- ── Compliance Notice ─────────────────────────────────────────── -->
+<div class="compliance-banner">
+  <div class="container">
+    <div class="compliance-notice">
+      <span class="compliance-icon">⚕️</span>
+      <p>
+        <strong>OTC Products Only.</strong>
+        UniHealth currently offers over-the-counter (OTC) products online.
+        Prescription medications require pharmacist review and cannot be purchased here.
+        <a href="/contact">Contact us</a> or visit in person for prescription needs.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Categories Grid ───────────────────────────────────────────── -->
+<section class="shop-section">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <% categories.forEach(function(cat) { %>
+        <a href="/shop/category/<%= cat.id %>" class="category-card">
+          <span class="category-card-emoji"><%= cat.emoji %></span>
+          <h3><%= cat.label %></h3>
+          <p><%= cat.description %></p>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ── Featured Products ─────────────────────────────────────────── -->
+<section class="shop-section shop-section--alt">
+  <div class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <p class="section-subtitle">Popular picks across our catalogue</p>
+    <div class="product-grid">
+      <% featured.forEach(function(product) { %>
+        <div class="product-card">
+          <div class="product-emoji"><%= product.emoji %></div>
+          <div class="product-info">
+            <p class="product-category-label">
+              <%= categories.find(c => c.id === product.category)?.label || product.category %>
+            </p>
+            <h3 class="product-name"><%= product.name %></h3>
+            <p class="product-desc"><%= product.description %></p>
+          </div>
+          <div class="product-footer">
+            <p class="product-price">₵<%= product.price.toFixed(2) %></p>
+            <form action="/cart/add" method="POST">
+              <input type="hidden" name="productId" value="<%= product.id %>" />
+              <input type="hidden" name="quantity" value="1" />
+              <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="shop-browse-cta">
+      <p><%= totalProducts %> products available across all categories.</p>
+    </div>
+  </div>
+</section>

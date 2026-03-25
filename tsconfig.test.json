@@ -1,0 +1,11 @@
+{
+  // Extends the main tsconfig but relaxes rootDir so TypeScript
+  // accepts files from both src/ and tests/ in the same compilation.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "./dist-test",
+    "noEmit": true
+  },
+  "include": ["src/**/*", "tests/**/*"]
+}

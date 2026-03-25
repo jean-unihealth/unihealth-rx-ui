@@ -1,0 +1,99 @@
+<!-- ── Page Header ───────────────────────────────────────────────── -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-icon">🛒</div>
+    <h1>Your Cart</h1>
+    <p>Review your selected items before checkout.</p>
+  </div>
+</section>
+
+<!-- ── Cart Section ──────────────────────────────────────────────── -->
+<section class="shop-section">
+  <div class="container">
+
+    <% if (items.length === 0) { %>
+      <div class="empty-state">
+        <p class="empty-state-icon">🛒</p>
+        <p>Your cart is empty.</p>
+        <a href="/shop" class="btn btn-primary">Browse the OTC Shop</a>
+      </div>
+    <% } else { %>
+
+      <div class="cart-layout">
+
+        <!-- Cart Items Table -->
+        <div class="cart-items">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Line Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% items.forEach(function(item) { %>
+                <tr class="cart-row">
+                  <td class="cart-product">
+                    <span class="cart-product-name"><%= item.name %></span>
+                  </td>
+                  <td class="cart-price">₵<%= item.price.toFixed(2) %></td>
+                  <td class="cart-qty">
+                    <form action="/cart/update" method="POST" class="qty-form">
+                      <input type="hidden" name="productId" value="<%= item.productId %>" />
+                      <button type="submit" name="delta" value="-1" class="qty-btn" aria-label="Decrease">−</button>
+                      <span class="qty-value"><%= item.quantity %></span>
+                      <button type="submit" name="delta" value="1" class="qty-btn" aria-label="Increase">+</button>
+                    </form>
+                  </td>
+                  <td class="cart-line-total">₵<%= (item.price * item.quantity).toFixed(2) %></td>
+                  <td class="cart-remove">
+                    <form action="/cart/remove" method="POST">
+                      <input type="hidden" name="productId" value="<%= item.productId %>" />
+                      <button type="submit" class="btn-remove" aria-label="Remove item">✕</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal (<%= items.reduce((n, i) => n + i.quantity, 0) %> items)</span>
+            <span>₵<%= total.toFixed(2) %></span>
+          </div>
+          <div class="summary-row summary-note">
+            <span>Delivery</span>
+            <span>Arranged separately</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span>₵<%= total.toFixed(2) %></span>
+          </div>
+
+          <div class="cart-actions">
+            <a href="/delivery" class="btn btn-primary btn-block">Request Delivery</a>
+            <a href="/shop" class="btn btn-outline btn-block">Continue Shopping</a>
+          </div>
+
+          <form action="/cart/clear" method="POST" class="cart-clear-form">
+            <button type="submit" class="btn-text-danger">Clear entire cart</button>
+          </form>
+
+          <p class="cart-disclaimer">
+            ⚕️ OTC products only. Prescription medications cannot be purchased here.
+          </p>
+        </div>
+
+      </div>
+
+    <% } %>
+
+  </div>
+</section>

@@ -1,0 +1,118 @@
+<!-- ── Page Header ───────────────────────────────────────────────── -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-icon">📋</div>
+    <h1>Book a Consultation</h1>
+    <p>Fill in your details and a pharmacist will call you at your chosen time.</p>
+  </div>
+</section>
+
+<!-- ── Booking Form ───────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container form-container">
+
+    <form action="/telehealth/book" method="POST" class="telehealth-form" novalidate>
+
+      <!-- Personal Details -->
+      <fieldset class="form-fieldset">
+        <legend>Your Details</legend>
+
+        <div class="form-group">
+          <label for="name">Full Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="e.g. Ama Owusu"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+233 24 000 0000"
+              required
+              autocomplete="tel"
+            />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Consultation Details -->
+      <fieldset class="form-fieldset">
+        <legend>Consultation Details</legend>
+
+        <div class="form-group">
+          <label for="consultationType">Consultation Type <span class="required">*</span></label>
+          <select id="consultationType" name="consultationType" required>
+            <option value="">— Select a type —</option>
+            <% consultationTypes.forEach(function(type) { %>
+              <option value="<%= type.id %>"><%= type.label %></option>
+            <% }); %>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="preferredDate">Preferred Date <span class="required">*</span></label>
+            <input
+              type="date"
+              id="preferredDate"
+              name="preferredDate"
+              min="<%= minDate %>"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="preferredTime">Preferred Time <span class="required">*</span></label>
+            <select id="preferredTime" name="preferredTime" required>
+              <option value="">— Select a time —</option>
+              <% timeSlots.forEach(function(slot) { %>
+                <option value="<%= slot %>"><%= slot %></option>
+              <% }); %>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Additional Notes -->
+      <div class="form-group">
+        <label for="notes">Additional Notes <span class="optional">(optional)</span></label>
+        <textarea
+          id="notes"
+          name="notes"
+          rows="4"
+          placeholder="Briefly describe your query or any medications you are currently taking…"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg">Confirm Booking</button>
+        <a href="/telehealth" class="btn btn-outline">Back</a>
+      </div>
+
+      <p class="form-disclaimer">
+        ⚕️ By submitting this form you agree that the consultation is advisory only.
+        Pharmacists cannot prescribe medications or diagnose medical conditions.
+      </p>
+
+    </form>
+  </div>
+</section>

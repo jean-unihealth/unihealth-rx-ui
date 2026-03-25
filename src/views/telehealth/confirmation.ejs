@@ -1,0 +1,67 @@
+<!-- ── Confirmation ───────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="confirmation-card">
+
+      <div class="confirmation-icon">✅</div>
+      <h1>Booking Confirmed!</h1>
+      <p class="confirmation-intro">
+        Thank you, <strong><%= name %></strong>. Your consultation request has been received.
+        Our team will contact you to confirm the final details.
+      </p>
+
+      <div class="confirmation-ref">
+        <span class="ref-label">Your Reference Number</span>
+        <span class="ref-value"><%= ref %></span>
+      </div>
+
+      <% if (appointment) { %>
+        <div class="confirmation-details">
+          <h3>Booking Details</h3>
+          <table class="details-table">
+            <tr>
+              <th>Name</th>
+              <td><%= appointment.name %></td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td><%= appointment.email %></td>
+            </tr>
+            <tr>
+              <th>Phone</th>
+              <td><%= appointment.phone %></td>
+            </tr>
+            <tr>
+              <th>Consultation</th>
+              <td><%= appointment.consultationType %></td>
+            </tr>
+            <tr>
+              <th>Date</th>
+              <td><%= appointment.preferredDate %></td>
+            </tr>
+            <tr>
+              <th>Time</th>
+              <td><%= appointment.preferredTime %></td>
+            </tr>
+            <% if (appointment.notes) { %>
+              <tr>
+                <th>Notes</th>
+                <td><%= appointment.notes %></td>
+              </tr>
+            <% } %>
+          </table>
+        </div>
+      <% } %>
+
+      <div class="confirmation-actions">
+        <a href="/telehealth/book" class="btn btn-primary">Book Another Consultation</a>
+        <a href="/" class="btn btn-outline">Return Home</a>
+      </div>
+
+      <p class="confirmation-note">
+        ⚕️ If your situation is urgent, please call 112 or visit your nearest hospital immediately.
+      </p>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+{
+  // Extends the main tsconfig but relaxes rootDir so TypeScript accepts
+  // files from both src/ and scripts/ in the same compilation unit.
+  // This ensures global module augmentations (e.g. src/session.d.ts) are
+  // loaded when ts-node runs a script outside of src/.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true
+  },
+  "include": ["src/**/*", "scripts/**/*"]
+}

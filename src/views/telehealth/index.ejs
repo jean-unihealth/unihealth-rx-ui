@@ -1,0 +1,61 @@
+<!-- ── Page Header ───────────────────────────────────────────────── -->
+<section class="page-header">
+  <div class="container">
+    <h1>Telehealth Consultations</h1>
+    <p>Speak with a qualified pharmacist from the comfort of your home.</p>
+  </div>
+</section>
+
+<!-- ── How It Works ──────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <div class="how-it-works-grid">
+      <div class="step-card">
+        <h3>1. Book Online</h3>
+        <p>Choose your consultation type, preferred date, and time slot using our booking form.</p>
+      </div>
+      <div class="step-card">
+        <h3>2. Get Confirmed</h3>
+        <p>Receive your booking reference immediately. Our team will confirm within 2 hours.</p>
+      </div>
+      <div class="step-card">
+        <h3>3. Consult</h3>
+        <p>A qualified pharmacist calls you at your chosen time to provide professional guidance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Consultation Types ─────────────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Consultation Types</h2>
+    <div class="consultation-grid">
+      <% consultationTypes.forEach(function(type) { %>
+        <div class="consultation-card">
+          <h3 class="consultation-title"><%= type.label %></h3>
+          <p class="consultation-desc"><%= type.description %></p>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="telehealth-cta">
+      <a href="/telehealth/book" class="btn btn-primary btn-lg">Book a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Disclaimer ─────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="compliance-notice">
+      <p>
+        <strong>Telehealth consultations are advisory only.</strong>
+        Our pharmacists can provide guidance on OTC medications, medication counselling,
+        and general health queries. They cannot diagnose conditions or prescribe
+        prescription-only medications. In an emergency, please call 112 or visit your nearest hospital.
+      </p>
+    </div>
+  </div>
+</section>
