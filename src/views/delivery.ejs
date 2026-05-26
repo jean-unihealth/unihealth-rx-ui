@@ -28,15 +28,21 @@
       </div>
     </div>
 
-    <!-- Success message – shown after redirect with ?submitted=true -->
-    <% if (submitted) { %>
-      <div class="alert alert-success">
-        Your delivery request has been received. Our team will contact you
-        shortly to confirm your order.
-      </div>
-    <% } %>
+    <!-- Success message – shown after Formspree redirects back with ?thanks=1 -->
+    <div id="form-success" class="alert alert-success" style="display:none">
+      Your delivery request has been received. Our team will contact you
+      shortly to confirm your order.
+    </div>
+    <script>
+      if (window.location.search.includes('thanks=1')) {
+        document.getElementById('form-success').style.display = 'block';
+      }
+    </script>
 
-    <form class="delivery-form" action="/delivery" method="POST" novalidate>
+    <!-- SETUP: Sign up at formspree.io, create a form, and replace XXXXXXXX with your form ID -->
+    <form class="delivery-form" action="https://formspree.io/f/XXXXXXXX" method="POST">
+      <input type="hidden" name="_subject" value="New Delivery Request – UniHealth" />
+      <input type="hidden" name="_next" value="https://www.unihealthrx.com/delivery?thanks=1" />
 
       <div class="form-row">
         <div class="form-group">

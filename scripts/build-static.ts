@@ -27,20 +27,47 @@ import path from 'path';
 
 // Import the configured Express app (does NOT call listen).
 import app from '../src/app';
+import { CATEGORIES } from '../src/data/products';
 
 // ─── Configuration ────────────────────────────────────────────────────────────
 
 const DIST = path.resolve(__dirname, '../dist');
 const PUBLIC_SRC = path.resolve(__dirname, '../src/public');
 
-/** Routes to pre-render and their output file paths inside dist/. */
-const ROUTES: Array<{ route: string; file: string }> = [
-  { route: '/', file: 'index.html' },
-  { route: '/about', file: 'about/index.html' },
-  { route: '/contact', file: 'contact/index.html' },
-  { route: '/shop', file: 'shop/index.html' },
-  { route: '/telehealth', file: 'telehealth/index.html' },
+/**
+ * Static routes that always get pre-rendered. List only the URL paths —
+ * file destinations are derived by `routeToFile()` below.
+ */
+const STATIC_ROUTES: string[] = [
+  '/',
+  '/about',
+  '/services',
+  '/medicines',
+  '/expert-advice',
+  '/accessible-care',
+  '/delivery',
+  '/contact',
+  '/shop',
+  '/telehealth',
+  '/telehealth/book',
 ];
+
+/**
+ * Dynamic category routes, derived from the product catalogue so adding
+ * a new category in data/products.ts automatically expands the build.
+ */
+const CATEGORY_ROUTES: string[] = CATEGORIES.map((c) => `/shop/category/${c.id}`);
+
+/** Converts a URL route to its corresponding HTML file path inside dist/. */
+function routeToFile(route: string): string {
+  return route === '/' ? 'index.html' : `${route.replace(/^\//, '')}/index.html`;
+}
+
+/** Final list of { route, file } pairs to pre-render. */
+const ROUTES: Array<{ route: string; file: string }> = [
+  ...STATIC_ROUTES,
+  ...CATEGORY_ROUTES,
+].map((route) => ({ route, file: routeToFile(route) }));
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -112,10 +139,10 @@ async function main(): Promise<void> {
     server.close();
   }
 
-  console.log('\n✅ Static build complete.  Output: dist/\n');
+  console.log('\n Static build complete.  Output: dist/\n');
 }
 
 main().catch((err: Error) => {
-  console.error('\n❌ Build failed:', err.message);
+  console.error('\n Build failed:', err.message);
   process.exit(1);
 });

@@ -1,9 +1,8 @@
 <!-- ── Page Header ───────────────────────────────────────────────── -->
 <section class="page-header">
   <div class="container">
-    <div class="page-header-icon">🛒</div>
     <h1>OTC <span>Shop</span></h1>
-    <p>Browse and order over-the-counter health products for delivery to your door.</p>
+    <p>Browse over-the-counter health products and request delivery to your door.</p>
   </div>
 </section>
 
@@ -11,7 +10,6 @@
 <div class="compliance-banner">
   <div class="container">
     <div class="compliance-notice">
-      <span class="compliance-icon">⚕️</span>
       <p>
         <strong>OTC Products Only.</strong>
         UniHealth currently offers over-the-counter (OTC) products online.
@@ -56,11 +54,7 @@
           </div>
           <div class="product-footer">
             <p class="product-price">₵<%= product.price.toFixed(2) %></p>
-            <form action="/cart/add" method="POST">
-              <input type="hidden" name="productId" value="<%= product.id %>" />
-              <input type="hidden" name="quantity" value="1" />
-              <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
-            </form>
+            <a href="/delivery" class="btn btn-primary btn-sm">Request Delivery</a>
           </div>
         </div>
       <% }); %>

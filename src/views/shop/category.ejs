@@ -1,7 +1,6 @@
 <!-- ── Page Header ───────────────────────────────────────────────── -->
 <section class="page-header">
   <div class="container">
-    <div class="page-header-icon"><%= category.emoji %></div>
     <h1><%= category.label %></h1>
     <p><%= category.description %></p>
   </div>
@@ -11,7 +10,6 @@
 <div class="compliance-banner">
   <div class="container">
     <div class="compliance-notice">
-      <span class="compliance-icon">⚕️</span>
       <p>
         <strong>OTC Products Only.</strong>
         UniHealth currently offers over-the-counter (OTC) products online.
@@ -67,11 +65,7 @@
               <div class="product-footer">
                 <p class="product-price">₵<%= product.price.toFixed(2) %></p>
                 <% if (product.inStock) { %>
-                  <form action="/cart/add" method="POST">
-                    <input type="hidden" name="productId" value="<%= product.id %>" />
-                    <input type="hidden" name="quantity" value="1" />
-                    <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
-                  </form>
+                  <a href="/delivery" class="btn btn-primary btn-sm">Request Delivery</a>
                 <% } else { %>
                   <span class="out-of-stock-label">Out of Stock</span>
                 <% } %>

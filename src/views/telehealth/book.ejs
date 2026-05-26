@@ -1,7 +1,6 @@
 <!-- ── Page Header ───────────────────────────────────────────────── -->
 <section class="page-header">
   <div class="container">
-    <div class="page-header-icon">📋</div>
     <h1>Book a Consultation</h1>
     <p>Fill in your details and a pharmacist will call you at your chosen time.</p>
   </div>
@@ -11,7 +10,20 @@
 <section class="section">
   <div class="container form-container">
 
-    <form action="/telehealth/book" method="POST" class="telehealth-form" novalidate>
+    <!-- Success message – shown after Formspree redirects back with ?thanks=1 -->
+    <div id="form-success" class="alert alert-success" style="display:none">
+      Your consultation request has been received. We'll confirm your booking within 2 hours.
+    </div>
+    <script>
+      if (window.location.search.includes('thanks=1')) {
+        document.getElementById('form-success').style.display = 'block';
+      }
+    </script>
+
+    <!-- SETUP: Sign up at formspree.io, create a form, and replace XXXXXXXX with your form ID -->
+    <form action="https://formspree.io/f/XXXXXXXX" method="POST" class="telehealth-form">
+      <input type="hidden" name="_subject" value="New Telehealth Booking – UniHealth" />
+      <input type="hidden" name="_next" value="https://www.unihealthrx.com/telehealth/book?thanks=1" />
 
       <!-- Personal Details -->
       <fieldset class="form-fieldset">

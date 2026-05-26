@@ -46,14 +46,20 @@
     <!-- Right: Contact Form -->
     <div class="contact-form-wrap">
 
-      <!-- Success message – only shown after a successful POST -->
-      <% if (submitted) { %>
-        <div class="alert alert-success">
-          Thank you for reaching out. We'll get back to you shortly.
-        </div>
-      <% } %>
+      <!-- Success message – shown after Formspree redirects back with ?thanks=1 -->
+      <div id="form-success" class="alert alert-success" style="display:none">
+        Thank you for reaching out. We'll get back to you shortly.
+      </div>
+      <script>
+        if (window.location.search.includes('thanks=1')) {
+          document.getElementById('form-success').style.display = 'block';
+        }
+      </script>
 
-      <form class="contact-form" action="/contact" method="POST" novalidate>
+      <!-- SETUP: Sign up at formspree.io, create a form, and replace XXXXXXXX with your form ID -->
+      <form class="contact-form" action="https://formspree.io/f/XXXXXXXX" method="POST">
+        <input type="hidden" name="_subject" value="New Contact Message – UniHealth" />
+        <input type="hidden" name="_next" value="https://www.unihealthrx.com/contact?thanks=1" />
 
         <div class="form-group">
           <label for="name">Full Name</label>
